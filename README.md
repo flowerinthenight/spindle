@@ -4,7 +4,9 @@
 (This repo is mirrored to [https://codeberg.org/flowerinthenight/spindle](https://codeberg.org/flowerinthenight/spindle)).
 
 ## spindle
-A distributed locking library built on [Cloud Spanner](https://cloud.google.com/spanner/). It relies on Spanner's [TrueTime](https://cloud.google.com/spanner/docs/true-time-external-consistency) and [transactions](https://cloud.google.com/spanner/docs/transactions) support to achieve its locking mechanism.
+A distributed locking library built on [Cloud Spanner](https://cloud.google.com/spanner/) for GCP environments. It relies on Spanner's [TrueTime](https://cloud.google.com/spanner/docs/true-time-external-consistency) and [transactions](https://cloud.google.com/spanner/docs/transactions) support to achieve its locking mechanism.
+
+For AWS environments, use **[spindle-cb](https://github.com/flowerinthenight/spindle-cb)** (built on [aws/clock-bound](https://github.com/aws/clock-bound) and PostgreSQL / Aurora DSQL) instead.
 
 > [!IMPORTANT]
 > **Note on v3**: `v3` is a big departure from `v2` in terms of locking logic and correctness. Although `v2` is heavily used in Alphaus' production and has stood the test of time, please be aware of the critical changes from `v2` to `v3` when upgrading. Key differences are:
