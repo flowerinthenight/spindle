@@ -113,6 +113,9 @@ The initial lock (the lock record doesn't exist in the table yet) is acquired by
 
 When a lock is active, all participating processes will detect if the lease has expired by checking the lock's `token` against Spanner's `CURRENT_TIMESTAMP()` within a read-write transaction. This ensures that the time check strictly uses Spanner's TrueTime, avoiding any issues with local clock drift. If the lease has expired (say, the active locker has crashed, or cancelled), the first process to successfully commit an `InsertOrUpdate` will take over the lock (**still using a single, atomic network call**). This takeover updates the `token` column using its new commit timestamp, thus, updating the fencing token. In the event that the original locker process recovers (if crashed), or continues after a stop-the-world GC pause, the latest token should invalidate its locking claim (its token is already outdated).
 
+## Formal verification (TLA+)
+A TLA+ specification of the locking protocol is provided in [spindle_tla.tla](./spindle_tla.tla) with model checking configuration in [spindle_tla.cfg](./spindle_tla.cfg). It models initial acquisition, CAS heartbeats, superseded heartbeats, lease-expiry step-down, atomic takeover, and graceful release, and verifies `UniqueTokens`, `AtMostOneDBLeader`, `AtMostOneActiveLeader`, `ValidDBToken`, and `DBOwnerConsistency`.
+
 ## Example
 A simple [code](./examples/simple/main.go) is provided to demonstrate the mechanism through logs. You can try running multiple processes in multiple terminals.
 
